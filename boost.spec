@@ -42,7 +42,7 @@
 Summary:	Portable C++ libraries
 Name:		boost
 Version:	1.92.0
-Release:	%{?beta:0.%{beta}.}6
+Release:	%{?beta:0.%{beta}.}7
 %if %{defined beta}
 Source0:	https://archives.boost.io/release/%{version}/source/boost_%{packver}_%(echo %{beta} |sed -e 's,eta,,g').tar.bz2
 %else
@@ -84,6 +84,8 @@ Patch19:	boost-1.57.0-build-optflags.patch
 
 # Pull in various bimap fixes
 Patch24:	https://patch-diff.githubusercontent.com/raw/boostorg/bimap/pull/18.patch
+# std::float128_t exists only when the compiler defines __STDCPP_FLOAT128_T__.
+Patch25:	boost-1.92.0-float128-charconv.patch
 
 %if %{cross_compiling}
 # Host driver for libraries/install. Distinct from python-b2 (Backblaze).
