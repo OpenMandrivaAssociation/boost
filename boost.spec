@@ -42,7 +42,7 @@
 Summary:	Portable C++ libraries
 Name:		boost
 Version:	1.92.0
-Release:	%{?beta:0.%{beta}.}7
+Release:	%{?beta:0.%{beta}.}8
 %if %{defined beta}
 Source0:	https://archives.boost.io/release/%{version}/source/boost_%{packver}_%(echo %{beta} |sed -e 's,eta,,g').tar.bz2
 %else
@@ -375,7 +375,8 @@ Obsoletes: %{mklibname -d boost_qvm_lite} < %{EVRD}
 %define extra_reqprov_devstacktrace \
 Obsoletes: %{mklibname -d boost_stacktrace_noop} < %{EVRD} \
 Obsoletes: %{mklibname -d boost_stacktrace_basic} < %{EVRD} \
-Obsoletes: %{mklibname -d boost_stacktrace_addr2line} < %{EVRD}
+Obsoletes: %{mklibname -d boost_stacktrace_addr2line} < %{EVRD} \
+Requires:	pkgconfig(libunwind-llvm)
 
 %define extra_reqprov_devunit_test_framework \
 Obsoletes: %{mklibname -d boost_prg_exec_monitor} < %{EVRD}
