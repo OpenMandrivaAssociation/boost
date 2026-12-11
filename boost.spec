@@ -41,8 +41,8 @@
 
 Summary:	Portable C++ libraries
 Name:		boost
-Version:	1.92.0
-Release:	%{?beta:0.%{beta}.}8
+Version:	1.93.0
+Release:	%{?beta:0.%{beta}.}1
 %if %{defined beta}
 Source0:	https://archives.boost.io/release/%{version}/source/boost_%{packver}_%(echo %{beta} |sed -e 's,eta,,g').tar.bz2
 %else
@@ -85,7 +85,7 @@ Patch19:	boost-1.57.0-build-optflags.patch
 # Pull in various bimap fixes
 Patch24:	https://patch-diff.githubusercontent.com/raw/boostorg/bimap/pull/18.patch
 # std::float128_t exists only when the compiler defines __STDCPP_FLOAT128_T__.
-Patch25:	boost-1.92.0-float128-charconv.patch
+Patch25:	boost-1.93.0-float128-charconv.patch
 
 %if %{cross_compiling}
 # Host driver for libraries/install. Distinct from python-b2 (Backblaze).
@@ -384,6 +384,20 @@ Obsoletes: %{mklibname -d boost_prg_exec_monitor} < %{EVRD}
 %define extra_reqprov_devmath \
 Obsoletes: %{mklibname -d boost_tr1} < %{EVRD}
 
+# 1.93 builds Container as headers. The 1.92 runtime package shipped
+# libboost_container.so.1.92.0 and required only libstdc++.
+%package -n %{mklibname boost_container}
+Summary:	Boost container library
+Group:		System/Libraries
+BuildArch:	noarch
+Obsoletes:	%{mklibname boost_container} < %{EVRD}
+
+%description -n %{mklibname boost_container}
+Boost.Container is header-only since 1.93.0. The headers are in the
+container devel package. This package replaces the 1.92 shared library.
+
+%files -n %{mklibname boost_container}
+%license LICENSE_1_0.txt
 
 %prep
 %autosetup -p1 -n boost_%{packver}
